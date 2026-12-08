@@ -5,4 +5,5 @@ exports.createHewan = [
   body('jenis').trim().escape().notEmpty(),
   body('harga').isNumeric().withMessage('Harga harus berupa angka').custom(val => val > 0),
   body('tanggal_lahir').isDate().withMessage('Format tanggal salah (YYYY-MM-DD)'),
+  body('status').isIn(['tersedia', 'terjual']).withMessage('Status harus tersedia atau terjual'),
 ];
