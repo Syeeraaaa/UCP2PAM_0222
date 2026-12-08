@@ -1,3 +1,66 @@
 <resources>
     <string name="app_name">TernakKu</string>
+
+
+    <string name="button_back">&lt; Kembali</string>
+    <string name="button_cancel">Batal</string>
+    <string name="button_retry">Coba lagi</string>
+    <string name="button_processing">Memproses...</string>
+    <string name="value_empty">-</string>
+
+
+    <string name="login_title">Login TernakKu</string>
+    <string name="register_title">Daftar Akun</string>
+    <string name="label_username">Username</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+    <string name="label_confirm_password">Konfirmasi password</string>
+    <string name="button_login">Login</string>
+    <string name="button_register">Daftar</string>
+    <string name="button_logout">Logout</string>
+    <string name="link_to_register">Belum punya akun? Daftar</string>
+    <string name="link_to_login">Sudah punya akun? Login</string>
+    <string name="msg_register_success">Registrasi berhasil, silakan login</string>
+    <string name="error_username_space">Username tidak boleh mengandung spasi</string>
+    <string name="error_username_min">Username minimal 3 karakter</string>
+    <string name="error_email_format">Format email salah</string>
+    <string name="error_password_min">Password minimal 8 karakter</string>
+    <string name="error_confirm_mismatch">Konfirmasi password tidak sama</string>
+
+
+    <string name="list_greeting">Halo, %1$s</string>
+    <string name="search_hint">Cari nama / jenis</string>
+    <string name="button_add">+ Tambah</string>
+    <string name="empty_list">Belum ada data</string>
+    <string name="animal_summary">%1$s • Rp%2$d</string>
+
+
+    <string name="detail_id">ID: %1$d</string>
+    <string name="detail_type">Jenis: %1$s</string>
+    <string name="detail_birth_date">Tanggal lahir: %1$s</string>
+    <string name="detail_price">Harga: Rp%1$d</string>
+    <string name="detail_status">Status: %1$s</string>
+    <string name="button_edit">Edit</string>
+    <string name="button_delete">Hapus</string>
+    <string name="dialog_delete_title">Hapus data?</string>
+    <string name="dialog_delete_message">Data yang dihapus tidak bisa dikembalikan.</string>
+
+
+    <string name="form_add_title">Tambah Hewan</string>
+    <string name="form_edit_title">Edit Hewan</string>
+    <string name="label_name">Nama</string>
+    <string name="label_type">Jenis</string>
+    <string name="label_birth_date">Tanggal lahir (YYYY-MM-DD)</string>
+    <string name="label_price">Harga</string>
+    <string name="button_save">Simpan</string>
+    <string name="button_saving">Menyimpan...</string>
+
+
+    <string name="status_tersedia">Tersedia</string>
+    <string name="status_terjual">Terjual</string>
+
+
+    <string name="error_network">Tidak bisa terhubung ke server</string>
+    <string name="error_unknown">Terjadi kesalahan</string>
+    <string name="error_http">Terjadi kesalahan (%1$d)</string>
 </resources>
