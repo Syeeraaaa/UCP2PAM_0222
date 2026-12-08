@@ -63,4 +63,6 @@
     <string name="error_network">Tidak bisa terhubung ke server</string>
     <string name="error_unknown">Terjadi kesalahan</string>
     <string name="error_http">Terjadi kesalahan (%1$d)</string>
+
+    <string name="detail_title">Detail Hewan</string>
 </resources>
