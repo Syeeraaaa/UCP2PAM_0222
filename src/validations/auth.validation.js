@@ -11,6 +11,11 @@ exports.register = [
       }
       return true;
     }),
-  body('email').isEmail().withMessage('Format email salah').normalizeEmail(),
+  body('email').trim().isEmail().withMessage('Format email salah'),
   body('password').isLength({ min: 8 }).withMessage('Password minimal 8 karakter'),
+];
+
+exports.login = [
+  body('email').trim().notEmpty().withMessage('Email wajib diisi'),
+  body('password').notEmpty().withMessage('Password wajib diisi'),
 ];
