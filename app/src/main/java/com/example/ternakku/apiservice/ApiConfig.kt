@@ -1,4 +1,3 @@
-
 package com.example.ternakku.apiservice
 
 import kotlinx.serialization.json.Json
@@ -14,6 +13,8 @@ object ApiConfig {
 
     private val json = Json {
         ignoreUnknownKeys = true
+        coerceInputValues = true
+        explicitNulls = false
     }
 
     private val client = OkHttpClient.Builder()
