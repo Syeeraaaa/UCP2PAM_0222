@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class DataUser(
-    val id: Int,
+    val id: String,
     val username: String,
-    val email: String
+    val email: String = ""
 )
