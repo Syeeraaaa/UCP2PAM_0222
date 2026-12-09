@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="padding_layar">24dp</dimen>
+    <dimen name="jarak_elemen">12dp</dimen>
+    <dimen name="ukuran_loading">20dp</dimen>
+    <dimen name="tebal_loading">2dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">12dp</dimen>
+    <dimen name="spacing_lg">16dp</dimen>
+    <dimen name="spacing_xl">24dp</dimen>
+
+    <dimen name="fab_bottom_clearance">88dp</dimen>
+</resources>
