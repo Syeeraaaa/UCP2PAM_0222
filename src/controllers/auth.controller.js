@@ -11,8 +11,11 @@ exports.register = async (req, res) => {
 
 exports.login = async (req, res) => {
   try {
+    console.log("LOGIN BODY:", req.body);
+
     const { email, password } = req.body;
     const result = await AuthService.login(email, password);
+
     res.status(200).json({ message: 'Login Berhasil', ...result });
   } catch (error) {
     res.status(401).json({ message: error.message });
