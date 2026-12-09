@@ -53,7 +53,7 @@ fun HalamanEdit(
         viewModel.detailHewan?.takeIf { it.id == id }?.let { hewan ->
             nama = hewan.nama
             jenis = hewan.jenis
-
+            // take(10): ambil "yyyy-MM-dd" saja kalau server mengirim format ISO lengkap
             tanggalLahir = hewan.tanggal_lahir.orEmpty().take(10)
             harga = hewan.harga.toString()
             status = hewan.status
@@ -111,7 +111,9 @@ fun HalamanEdit(
                 saving = viewModel.saving,
                 tombolAktif = !viewModel.loading,
                 onSimpan = {
-                    if (nama.isNotBlank() && jenis.isNotBlank() && hargaInt != null) {
+                    if (nama.isNotBlank() && jenis.isNotBlank() && hargaInt != null &&
+                        !tanggalMelebihiHariIni(tanggalLahir)
+                    ) {
                         viewModel.updateHewan(
                             id,
                             DataHewanRequest(

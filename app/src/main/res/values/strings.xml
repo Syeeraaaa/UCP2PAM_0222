@@ -58,6 +58,7 @@
 
     <string name="label_pick_date">Pilih tanggal</string>
     <string name="button_pick">Pilih</string>
+    <string name="error_birth_date_future">Tanggal lahir tidak boleh melebihi hari ini</string>
 
     <string name="error_network">Tidak bisa terhubung ke server</string>
     <string name="error_unknown">Terjadi kesalahan</string>

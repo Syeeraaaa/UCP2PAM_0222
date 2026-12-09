@@ -20,7 +20,7 @@ interface ApiService {
     @GET("hewan")
     suspend fun getAllHewan(
         @Header("Authorization") token: String,
-        search: String?
+        @Query("search") search: String? = null
     ): DataResponse<List<DataHewan>>
 
     @GET("hewan/{id}")

@@ -29,6 +29,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
@@ -47,6 +48,7 @@ import com.example.ternakku.R
 import com.example.ternakku.modeldata.DataHewanRequest
 import com.example.ternakku.uicontroller.viewmodel.HewanViewModel
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
@@ -74,6 +76,26 @@ internal fun tanggalKeMillis(tanggal: String): Long? =
     } catch (_: Exception) {
         null
     }
+
+// ===== Batas tanggal lahir: tidak boleh melebihi hari ini =====
+
+/** Tanggal hari ini menurut jam HP, format "yyyy-MM-dd". */
+internal fun tanggalHariIni(): String =
+    SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+
+/** true kalau tanggal diisi dan jatuh SETELAH hari ini (besok, tahun depan, dst). */
+internal fun tanggalMelebihiHariIni(tanggal: String): Boolean =
+    tanggal.isNotBlank() && tanggal.take(10) > tanggalHariIni()   // format yyyy-MM-dd bisa dibandingkan sebagai teks
+
+/** Aturan untuk DatePicker: tanggal & tahun setelah hari ini tidak bisa dipilih (abu-abu). */
+@OptIn(ExperimentalMaterial3Api::class)
+private object TanggalSampaiHariIni : SelectableDates {
+    override fun isSelectableDate(utcTimeMillis: Long): Boolean =
+        utcTimeMillis <= (tanggalKeMillis(tanggalHariIni()) ?: Long.MAX_VALUE)
+
+    override fun isSelectableYear(year: Int): Boolean =
+        year <= Calendar.getInstance().get(Calendar.YEAR)
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -141,7 +163,9 @@ fun HalamanEntry(
                 saving = viewModel.saving,
                 tombolAktif = true,
                 onSimpan = {
-                    if (nama.isNotBlank() && jenis.isNotBlank() && hargaInt != null) {
+                    if (nama.isNotBlank() && jenis.isNotBlank() && hargaInt != null &&
+                        !tanggalMelebihiHariIni(tanggalLahir)
+                    ) {
                         viewModel.insertHewan(
                             DataHewanRequest(
                                 nama.trim(),
@@ -213,6 +237,14 @@ internal fun FormHewan(
         modifier = Modifier.fillMaxWidth()
     )
 
+    // Pesan merah di bawah kolom tanggal kalau tanggal melebihi hari ini
+    val pesanErrorTanggal: (@Composable () -> Unit)? =
+        if (tanggalMelebihiHariIni(tanggalLahir)) {
+            { Text(stringResource(R.string.error_birth_date_future)) }
+        } else {
+            null
+        }
+
     OutlinedTextField(
         value = tanggalLahir,
         onValueChange = {},              // diisi lewat kalender, bukan diketik
@@ -231,14 +263,21 @@ internal fun FormHewan(
             }
         },
         interactionSource = interaksiTanggal,
+        isError = tanggalMelebihiHariIni(tanggalLahir),
+        supportingText = pesanErrorTanggal,
         singleLine = true,
         enabled = !saving,
         modifier = Modifier.fillMaxWidth()
     )
 
     if (tampilkanKalender) {
+        val tahunIni = Calendar.getInstance().get(Calendar.YEAR)
         val stateKalender = rememberDatePickerState(
+            // Kalau tanggal lama ternyata di masa depan, kalender dibuka tanpa pilihan
             initialSelectedDateMillis = tanggalKeMillis(tanggalLahir)
+                ?.takeIf { !tanggalMelebihiHariIni(tanggalLahir) },
+            yearRange = (tahunIni - 30)..tahunIni,   // pilihan tahun maksimal tahun ini
+            selectableDates = TanggalSampaiHariIni
         )
 
         DatePickerDialog(
