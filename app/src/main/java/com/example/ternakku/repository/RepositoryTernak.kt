@@ -2,10 +2,10 @@ package com.example.ternakku.repository
 
 import com.example.ternakku.apiservice.ApiConfig
 import com.example.ternakku.apiservice.ApiService
-import com.example.ternakku.modeldata.DataLogin
-import com.example.ternakku.modeldata.DataRegister
 import com.example.ternakku.modeldata.DataHewan
 import com.example.ternakku.modeldata.DataHewanRequest
+import com.example.ternakku.modeldata.DataLogin
+import com.example.ternakku.modeldata.DataRegister
 
 class RepositoryTernak(
     private val api: ApiService = ApiConfig.service,
@@ -58,35 +58,42 @@ class RepositoryTernak(
         return "Bearer $token"
     }
 
-    suspend fun getAllHewan(): List<DataHewan> {
+    suspend fun getAllHewan(
+        search: String? = null
+    ): List<DataHewan> {
         return api.getAllHewan(
-            token = getBearerToken()
-        )
+            token = getBearerToken(),
+            search = search
+        ).data.orEmpty()
     }
 
     suspend fun getDetailHewan(
-        id: Int
+        id: String
     ): DataHewan {
-        return api.getDetailHewan(
+        val response = api.getDetailHewan(
             token = getBearerToken(),
             id = id
         )
+        return response.data
+            ?: throw IllegalStateException(
+                response.message.ifBlank { "Data hewan tidak ditemukan" }
+            )
     }
 
     suspend fun insertHewan(
         request: DataHewanRequest
-    ): DataHewan {
-        return api.insertHewan(
+    ) {
+        api.insertHewan(
             token = getBearerToken(),
             request = request
         )
     }
 
     suspend fun updateHewan(
-        id: Int,
+        id: String,
         request: DataHewanRequest
-    ): DataHewan {
-        return api.updateHewan(
+    ) {
+        api.updateHewan(
             token = getBearerToken(),
             id = id,
             request = request
@@ -94,7 +101,7 @@ class RepositoryTernak(
     }
 
     suspend fun deleteHewan(
-        id: Int
+        id: String
     ) {
         api.deleteHewan(
             token = getBearerToken(),
