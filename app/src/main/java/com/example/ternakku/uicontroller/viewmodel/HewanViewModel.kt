@@ -8,6 +8,10 @@ import androidx.lifecycle.viewModelScope
 import com.example.ternakku.modeldata.DataHewan
 import com.example.ternakku.modeldata.DataHewanRequest
 import com.example.ternakku.repository.RepositoryTernak
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 class HewanViewModel(
@@ -29,24 +33,56 @@ class HewanViewModel(
     var errorMessage by mutableStateOf<String?>(null)
         private set
 
+    // ===== Pencarian =====
 
+    var kataKunci by mutableStateOf("")
+        private set
+
+    private var jobAmbilData: Job? = null
+    private var jobJedaCari: Job? = null
+
+
+    fun onKataKunciChange(value: String) {
+        kataKunci = value
+        jobJedaCari?.cancel()
+        jobJedaCari = viewModelScope.launch {
+            delay(400)
+            getAllHewan()
+        }
+    }
+
+    /** Mengosongkan pencarian dan menampilkan semua hewan lagi. */
+    fun hapusKataKunci() {
+        jobJedaCari?.cancel()
+        kataKunci = ""
+        getAllHewan()
+    }
+
+    /** Mengambil daftar hewan sesuai kata kunci yang sedang aktif. */
     fun getAllHewan() {
-        viewModelScope.launch {
+        jobAmbilData?.cancel()
+        jobAmbilData = viewModelScope.launch {
             loading = true
             errorMessage = null
 
             try {
-                listHewan = repository.getAllHewan()
+                listHewan = repository.getAllHewan(
+                    search = kataKunci.trim().ifBlank { null }
+                )
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                errorMessage = e.message ?: "Gagal mengambil data hewan"
+                errorMessage = e.toPesanError("Gagal mengambil data hewan")
+            } finally {
+                // Hanya permintaan yang masih aktif yang boleh mematikan loading
+                if (isActive) loading = false
             }
-
-            loading = false
         }
     }
 
+    // ===== Detail & CRUD =====
 
-    fun getDetailHewan(id: Int) {
+    fun getDetailHewan(id: String) {
         viewModelScope.launch {
             loading = true
             errorMessage = null
@@ -54,10 +90,10 @@ class HewanViewModel(
             try {
                 detailHewan = repository.getDetailHewan(id)
             } catch (e: Exception) {
-                errorMessage = e.message ?: "Gagal mengambil detail hewan"
+                errorMessage = e.toPesanError("Gagal mengambil detail hewan")
+            } finally {
+                loading = false
             }
-
-            loading = false
         }
     }
 
@@ -71,16 +107,16 @@ class HewanViewModel(
                 repository.insertHewan(request)
                 getAllHewan()
             } catch (e: Exception) {
-                errorMessage = e.message ?: "Gagal menambahkan hewan"
+                errorMessage = e.toPesanError("Gagal menambahkan hewan")
+            } finally {
+                saving = false
             }
-
-            saving = false
         }
     }
 
 
     fun updateHewan(
-        id: Int,
+        id: String,
         request: DataHewanRequest
     ) {
         viewModelScope.launch {
@@ -92,15 +128,15 @@ class HewanViewModel(
                 getAllHewan()
                 getDetailHewan(id)
             } catch (e: Exception) {
-                errorMessage = e.message ?: "Gagal mengubah data hewan"
+                errorMessage = e.toPesanError("Gagal mengubah data hewan")
+            } finally {
+                saving = false
             }
-
-            saving = false
         }
     }
 
 
-    fun deleteHewan(id: Int) {
+    fun deleteHewan(id: String) {
         viewModelScope.launch {
             saving = true
             errorMessage = null
@@ -109,10 +145,10 @@ class HewanViewModel(
                 repository.deleteHewan(id)
                 getAllHewan()
             } catch (e: Exception) {
-                errorMessage = e.message ?: "Gagal menghapus hewan"
+                errorMessage = e.toPesanError("Gagal menghapus hewan")
+            } finally {
+                saving = false
             }
-
-            saving = false
         }
     }
 }
