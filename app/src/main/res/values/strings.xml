@@ -1,13 +1,11 @@
 <resources>
     <string name="app_name">TernakKu</string>
 
-
     <string name="button_back">&lt; Kembali</string>
     <string name="button_cancel">Batal</string>
     <string name="button_retry">Coba lagi</string>
     <string name="button_processing">Memproses...</string>
     <string name="value_empty">-</string>
-
 
     <string name="login_title">Login TernakKu</string>
     <string name="register_title">Daftar Akun</string>
@@ -34,17 +32,15 @@
     <string name="empty_list">Belum ada data</string>
     <string name="animal_summary">%1$s • Rp%2$d</string>
 
-
+    <string name="detail_title">Detail Hewan</string>
     <string name="detail_id">ID: %1$d</string>
+    <string name="detail_nama">Nama: %1$s</string>
     <string name="detail_type">Jenis: %1$s</string>
     <string name="detail_birth_date">Tanggal lahir: %1$s</string>
     <string name="detail_price">Harga: Rp%1$d</string>
     <string name="detail_status">Status: %1$s</string>
     <string name="button_edit">Edit</string>
     <string name="button_delete">Hapus</string>
-    <string name="dialog_delete_title">Hapus data?</string>
-    <string name="dialog_delete_message">Data yang dihapus tidak bisa dikembalikan.</string>
-
 
     <string name="form_add_title">Tambah Hewan</string>
     <string name="form_edit_title">Edit Hewan</string>
@@ -55,14 +51,18 @@
     <string name="button_save">Simpan</string>
     <string name="button_saving">Menyimpan...</string>
 
-
     <string name="status_tersedia">Tersedia</string>
     <string name="status_terjual">Terjual</string>
+    <string name="dialog_delete_title">Hapus data?</string>
+    <string name="dialog_delete_message">Data yang dihapus tidak bisa dikembalikan.</string>
 
+    <string name="label_pick_date">Pilih tanggal</string>
+    <string name="button_pick">Pilih</string>
 
     <string name="error_network">Tidak bisa terhubung ke server</string>
     <string name="error_unknown">Terjadi kesalahan</string>
     <string name="error_http">Terjadi kesalahan (%1$d)</string>
-
-    <string name="detail_title">Detail Hewan</string>
+    <string name="hint_search">Cari nama atau jenis hewan…</string>
+    <string name="label_clear_search">Hapus pencarian</string>
+    <string name="empty_search">Hewan dengan kata \"%1$s\" tidak ditemukan</string>
 </resources>
