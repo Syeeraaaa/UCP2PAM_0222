@@ -1,5 +1,6 @@
 package com.example.ternakku.uicontroller.viewmodel
 
+import android.util.Patterns
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -32,18 +33,38 @@ class RegisterViewModel(
 
     fun onUsernameChange(value: String) {
         username = value
+        errorMessage = null
     }
 
     fun onEmailChange(value: String) {
         email = value
+        errorMessage = null
     }
 
     fun onPasswordChange(value: String) {
         password = value
+        errorMessage = null
+    }
+
+
+    private fun validasi(): String? {
+        val emailBersih = email.trim()
+        return when {
+            username.isBlank() -> "Username wajib diisi"
+            emailBersih.isBlank() -> "Email wajib diisi"
+            !Patterns.EMAIL_ADDRESS.matcher(emailBersih).matches() -> "Format email tidak valid"
+            password.isBlank() -> "Password wajib diisi"
+            else -> null
+        }
     }
 
     fun register() {
         if (loading) return
+
+        validasi()?.let {
+            errorMessage = it
+            return
+        }
 
         viewModelScope.launch {
             loading = true
@@ -52,18 +73,16 @@ class RegisterViewModel(
 
             try {
                 repository.register(
-                    username = username,
-                    email = email,
+                    username = username.trim(),
+                    email = email.trim(),
                     password = password
                 )
-
                 registerSuccess = true
-
             } catch (e: Exception) {
-                errorMessage = e.message ?: "Registrasi gagal"
+                errorMessage = e.toPesanError("Registrasi gagal")
+            } finally {
+                loading = false
             }
-
-            loading = false
         }
     }
 }

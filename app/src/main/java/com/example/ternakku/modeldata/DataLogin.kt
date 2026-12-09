@@ -17,6 +17,7 @@ data class DataRegister(
 
 @Serializable
 data class DataLoginResponse(
+    val message: String = "",
     val token: String,
     val user: DataUser
 )

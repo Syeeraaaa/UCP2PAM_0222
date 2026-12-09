@@ -1,17 +1,15 @@
-
 package com.example.ternakku.apiservice
 
 import com.example.ternakku.modeldata.*
+import kotlinx.serialization.json.JsonElement
 import retrofit2.http.*
 
 interface ApiService {
-
 
     @POST("auth/login")
     suspend fun login(
         @Body request: DataLogin
     ): DataLoginResponse
-
 
     @POST("auth/register")
     suspend fun register(
@@ -21,35 +19,33 @@ interface ApiService {
 
     @GET("hewan")
     suspend fun getAllHewan(
-        @Header("Authorization") token: String
-    ): List<DataHewan>
-
+        @Header("Authorization") token: String,
+        search: String?
+    ): DataResponse<List<DataHewan>>
 
     @GET("hewan/{id}")
     suspend fun getDetailHewan(
         @Header("Authorization") token: String,
-        @Path("id") id: Int
-    ): DataHewan
+        @Path("id") id: String
+    ): DataResponse<DataHewan>
 
 
     @POST("hewan")
     suspend fun insertHewan(
         @Header("Authorization") token: String,
         @Body request: DataHewanRequest
-    ): DataHewan
-
+    ): DataResponse<JsonElement>
 
     @PUT("hewan/{id}")
     suspend fun updateHewan(
         @Header("Authorization") token: String,
-        @Path("id") id: Int,
+        @Path("id") id: String,
         @Body request: DataHewanRequest
-    ): DataHewan
-
+    ): DataResponse<JsonElement>
 
     @DELETE("hewan/{id}")
     suspend fun deleteHewan(
         @Header("Authorization") token: String,
-        @Path("id") id: Int
-    ): DataMessage
+        @Path("id") id: String
+    ): DataResponse<JsonElement>
 }
